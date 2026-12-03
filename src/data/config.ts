@@ -128,7 +128,7 @@ export const config: Config = {
     nomeCurto: 'Aprovados IGP-RS',
   },
   homologacao: '2026-06-19', 
-  validadeConcurso: '2030-06-19',
+  validadeConcurso: '2028-06-19',
   ultimaAtualizacao: '2026-12-03', // TODO: conferir
 
   menu: [
