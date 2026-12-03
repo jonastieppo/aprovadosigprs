@@ -1,0 +1,39 @@
+<!doctype html>
+<!-- Modelo da imagem de compartilhamento (1200x630). Gere o PNG com: npm run gerar:arquivos -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;800;900&display=block" rel="stylesheet" />
+    <style>
+      * { margin: 0; box-sizing: border-box; }
+      html, body { width: 1200px; height: 630px; overflow: hidden; }
+      body {
+        font-family: Montserrat, sans-serif;
+        color: #fff;
+        background:
+          radial-gradient(ellipse 70% 70% at 90% 0%, rgb(31 74 133 / 0.55), transparent 70%),
+          radial-gradient(ellipse 90% 70% at 0% 110%, rgb(6 19 40 / 0.9), transparent 70%),
+          linear-gradient(160deg, #061328, #0A1F3F);
+        padding: 72px 80px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .tag { display: flex; align-items: center; gap: 14px; font-weight: 800; font-size: 26px; letter-spacing: 0.04em; text-transform: uppercase; color: #C7D2E3; }
+      .tag i { display: block; width: 8px; height: 36px; background: #E5A11C; border-radius: 2px; }
+      h1 { font-weight: 900; font-size: 66px; line-height: 1.25; letter-spacing: -0.02em; text-transform: uppercase; }
+      .hl { display: inline-block; background: #E5A11C; color: #061328; padding: 0 12px; border-radius: 5px; }
+      .rodape { display: flex; justify-content: space-between; align-items: flex-end; font-weight: 500; font-size: 26px; color: #C7D2E3; }
+      .rodape b { color: #F2B83A; font-weight: 800; }
+      .linha { height: 3px; width: 120px; background: #F2B83A; margin-bottom: 20px; }
+    </style>
+  </head>
+  <body>
+    <div class="tag"><i></i>Aprovados · Perito Criminal IGP-RS</div>
+    <h1>O RS precisa de <span class="hl">peritos</span>.<br />Nós estamos <span class="hl">prontos</span>.</h1>
+    <div>
+      <div class="linha"></div>
+      <div class="rodape"><span>Dados do déficit, dossiê e quem somos</span><b>#NomeiaPeritosRS</b></div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4rem;
+  }
+  body {
+    @apply bg-navy-950 font-sans text-white antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid theme('colors.gold.400');
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  /* Fundos com gradiente navy-950 → navy-900 e vinheta discreta, como na arte. */
+  .fundo-hero {
+    background:
+      radial-gradient(ellipse 80% 60% at 85% 10%, rgb(31 74 133 / 0.45), transparent 70%),
+      linear-gradient(180deg, theme('colors.navy.950'), theme('colors.navy.900'));
+  }
+  .fundo-secao {
+    background:
+      radial-gradient(ellipse 70% 50% at 0% 0%, rgb(31 74 133 / 0.18), transparent 70%),
+      linear-gradient(180deg, theme('colors.navy.900'), theme('colors.navy.950'));
+  }
+  .fundo-secao-alt {
+    background:
+      radial-gradient(ellipse 70% 50% at 100% 100%, rgb(31 74 133 / 0.2), transparent 70%),
+      linear-gradient(180deg, theme('colors.navy.950'), theme('colors.navy.900'));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
