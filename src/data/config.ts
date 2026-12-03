@@ -44,6 +44,12 @@ export type Config = {
     legendaValidadeDepois: string;
     unidadeDia: string;
     unidadeDias: string;
+    /** Textos do gráfico de barras da validade do concurso. */
+    barraRotulo: string;
+    barraDecorrido: string;
+    barraRestante: string;
+    barraInicio: string;
+    barraFim: string;
   };
   deficit: {
     titulo: string;
@@ -121,8 +127,8 @@ export const config: Config = {
     nome: 'Aprovados Perito Criminal IGP-RS',
     nomeCurto: 'Aprovados IGP-RS',
   },
-  homologacao: '2025-06-01', // TODO: conferir data oficial de homologação [PREENCHER]
-  validadeConcurso: '2027-06-01', // TODO: conferir validade (com ou sem prorrogação) [PREENCHER]
+  homologacao: '2026-06-19', 
+  validadeConcurso: '2030-06-19',
   ultimaAtualizacao: '2026-12-03', // TODO: conferir
 
   menu: [
@@ -146,6 +152,11 @@ export const config: Config = {
     legendaValidadeDepois: '',
     unidadeDia: 'dia',
     unidadeDias: 'dias',
+    barraRotulo: 'Prazo de validade do concurso já decorrido',
+    barraDecorrido: 'do prazo de validade já decorrido',
+    barraRestante: 'restantes',
+    barraInicio: 'Homologação',
+    barraFim: 'Validade',
   },
 
   deficit: {
