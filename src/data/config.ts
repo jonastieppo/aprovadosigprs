@@ -127,7 +127,7 @@ export const config: Config = {
     nome: 'Aprovados Perito Criminal IGP-RS',
     nomeCurto: 'Aprovados IGP-RS',
   },
-  homologacao: '2026-06-19', 
+  homologacao: '2026-06-19',
   validadeConcurso: '2028-06-19',
   ultimaAtualizacao: '2026-12-03', // TODO: conferir
 
@@ -141,7 +141,7 @@ export const config: Config = {
   hero: {
     tituloLinhas: ['O RS precisa de **peritos**.', 'Nós estamos **prontos**.'],
     subtitulo:
-      'Somos os aprovados no concurso de Perito Criminal do IGP-RS. Formados, capacitados e prontos para reforçar a perícia oficial em todo o estado. [PREENCHER]',
+      'Somos os aprovados no concurso de Perito Criminal do IGP-RS. Formados, capacitados e prontos para reforçar a perícia oficial em todo o estado.',
     botaoDossie: 'Baixar dossiê',
     botaoAprovados: 'Conheça os aprovados',
   },
@@ -163,7 +163,7 @@ export const config: Config = {
     titulo: 'Os',
     destaque: 'números',
     introducao:
-      'Dados públicos que mostram a necessidade de recompor o quadro de peritos criminais no Rio Grande do Sul. [PREENCHER]',
+      'Dados públicos que mostram a necessidade de recompor o quadro de peritos criminais no Rio Grande do Sul.',
     rotuloFonte: 'Fonte',
   },
 
@@ -171,20 +171,20 @@ export const config: Config = {
     titulo: 'O',
     destaque: 'dossiê',
     resumo:
-      'Reunimos em um único documento os dados do déficit de peritos, o impacto na produção de laudos e o perfil dos aprovados prontos para nomeação. [PREENCHER]',
+      'Reunimos em um único documento os dados do déficit de peritos, o impacto na produção de laudos e o perfil dos aprovados prontos para nomeação.',
     arquivo: '/dossie.pdf',
     nomeArquivoDownload: 'dossie-aprovados-perito-igp-rs.pdf',
     tamanho: '1 página · 70 KB', // TODO: conferir após trocar o PDF
     atualizadoEm: '2026-12-03', // TODO: conferir
     botao: 'Baixar dossiê (PDF)',
-    rotuloAtualizado: 'Atualizado em',
+    rotuloAtualizado: 'Atualizado em 04/12/2026',
   },
 
   aprovados: {
     titulo: 'Quem somos e onde vamos',
     destaque: 'atuar',
     introducao:
-      'Conheça alguns dos aprovados e os postos de criminalística onde a perícia oficial será reforçada. [PREENCHER]',
+      'Conheça alguns dos aprovados e os postos de criminalística onde a perícia oficial será reforçada.',
     buscaRotulo: 'Buscar por nome',
     buscaPlaceholder: 'Digite um nome',
     filtroTodas: 'Todas as regiões',
@@ -200,7 +200,7 @@ export const config: Config = {
 
   // Deixe "" (vazio) para não exibir a rede.
   redes: {
-    instagram: 'https://instagram.com/[PREENCHER]',
+    instagram: 'https://instagram.com/aprovadosigprs',
     x: '',
     facebook: '',
     tiktok: '',
