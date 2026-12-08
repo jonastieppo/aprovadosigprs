@@ -11,6 +11,9 @@ O tom é **institucional e propositivo**: "o estado precisa de peritos, e nós e
 - **React 18 + Vite + TypeScript**
 - **Tailwind CSS** para estilos (tokens de cor definidos em `tailwind.config`)
 - Site **100% estático**: sem backend, sem banco, sem formulários que coletem dados pessoais
+  - **Exceção única e controlada:** a seção Déficit faz, no navegador, **um único GET** à API pública e somente leitura definida em `config.api.indicadoresUrl` (variável `VITE_API_INDICADORES_URL`), sem cookies nem credenciais. A API troca **apenas o `valor`** dos indicadores `peritos-ativa`, `cargos-vagos` e `aprovados-aguardando`; rótulo, contexto e fonte continuam em `src/data/deficit.ts`. Código em `src/lib/indicadores.ts` e `src/lib/useIndicadores.ts`.
+  - A página renderiza primeiro com os valores estáticos de `deficit.ts`. **A falha da API (fora do ar, lenta, resposta inválida) nunca pode quebrar a página**: os valores de reserva simplesmente permanecem.
+  - Nenhuma outra requisição a serviços externos. Continua proibido enviar ou coletar dados pessoais.
 - Deploy no **Vercel** (build: `npm run build`, saída: `dist/`)
 - Dependências mínimas. Evite bibliotecas de UI pesadas. Ícones com `lucide-react`.
 - Fonte: **Montserrat** (Google Fonts) — títulos em 800/900 e caixa alta; corpo em 400/500

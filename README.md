@@ -1,6 +1,6 @@
 # Site da campanha: Aprovados Perito Criminal IGP-RS
 
-Página única com a campanha pela nomeação dos aprovados. É um site estático: não tem banco de dados nem formulários.
+Página única com a campanha pela nomeação dos aprovados. É um site estático: não tem banco de dados nem formulários. A única exceção é a leitura de três números do déficit em uma API pública (veja abaixo).
 
 ## Como editar o conteúdo
 
@@ -21,6 +21,22 @@ Dicas:
 - **Palavra em destaque no título principal:** coloque a palavra entre `**`, por exemplo `'Nós estamos **prontos**.'`.
 - **Indicadores sem link de fonte** não aparecem no site publicado. Ao rodar localmente, eles aparecem e geram um aviso no console.
 - **Aprovados:** só inclua quem autorizou o uso do nome e da foto. Nunca coloque telefone, e-mail, CPF ou endereço.
+
+### Números que vêm da API
+Três indicadores do déficit têm o **valor** atualizado automaticamente por uma API pública, somente leitura:
+
+| id em `deficit.ts` | Indicador |
+|---|---|
+| `peritos-ativa` | Peritos criminais na ativa |
+| `cargos-vagos` | Cargos vagos |
+| `aprovados-aguardando` | Aprovados aguardando nomeação |
+
+- A API muda **só o número**. Rótulo, contexto e fonte continuam sendo editados em `src/data/deficit.ts`. **Não troque esses três ids.**
+- O número escrito em `deficit.ts` é a **reserva**. Ele aparece assim que a página abre e é trocado pelo valor da API quando ela responde.
+- **Se a API estiver fora do ar**, demorar mais de 10 segundos ou responder algo inválido, o site continua funcionando normalmente com os números de reserva. Por isso, mantenha esses números razoavelmente atualizados.
+- A API "dorme" quando ninguém acessa. A primeira visita do dia pode levar alguns segundos para mostrar o número novo.
+
+**Para trocar a URL da API:** no Vercel, abra o projeto → **Settings → Environment Variables** e crie (ou edite) `VITE_API_INDICADORES_URL` com o endereço completo, terminando em `/indicadores`. Depois faça um novo deploy (**Deployments → Redeploy**), porque a variável é lida no momento do build. Para **desligar** a API, cadastre a variável com valor vazio. Sem a variável, o site usa o endereço padrão de `src/data/config.ts`. Localmente, copie `.env.example` para `.env.local`.
 
 ### Fotos dos aprovados
 1. Salve a foto em `public/aprovados/` no formato WebP, quadrada (cerca de 400x400), com nome como `ana-souza.webp`.

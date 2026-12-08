@@ -10,10 +10,10 @@
     "isolatedModules": true,
     "moduleDetection": "force",
     "noEmit": true,
-    "types": ["node"],
+    "types": ["node", "vite/client"],
     "strict": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true
   },
-  "include": ["vite.config.ts", "tailwind.config.ts", "src/data"]
+  "include": ["vite.config.ts", "tailwind.config.ts", "src/data", "src/vite-env.d.ts"]
 }

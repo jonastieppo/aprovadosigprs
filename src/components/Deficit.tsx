@@ -1,6 +1,7 @@
 import { ExternalLink } from 'lucide-react';
 import { config } from '../data/config';
 import { indicadores, type Indicador } from '../data/deficit';
+import { useIndicadores } from '../lib/useIndicadores';
 import LinkExterno from './LinkExterno';
 import SectionTitle from './SectionTitle';
 import Secao from './Secao';
@@ -10,17 +11,20 @@ function temFonte(i: Indicador): boolean {
 }
 
 // Em produção, indicador sem fonte não aparece. Em dev, aparece com aviso no console.
-const visiveis = indicadores.filter((i) => {
-  if (temFonte(i)) return true;
-  if (import.meta.env.DEV) {
-    console.warn(`[Déficit] Indicador "${i.id}" sem fonte.url: não será exibido em produção.`);
-    return true;
+// A fonte vem sempre de deficit.ts (a API só troca o valor), então basta avisar uma vez.
+if (import.meta.env.DEV) {
+  for (const i of indicadores) {
+    if (!temFonte(i)) console.warn(`[Déficit] Indicador "${i.id}" sem fonte.url: não será exibido em produção.`);
   }
-  return false;
-});
+}
+
+function podeExibir(i: Indicador): boolean {
+  return temFonte(i) || import.meta.env.DEV;
+}
 
 export default function Deficit() {
   const { deficit } = config;
+  const visiveis = useIndicadores().filter(podeExibir);
   return (
     <Secao id="numeros" tituloId="numeros-titulo">
       <SectionTitle id="numeros-titulo" titulo={deficit.titulo} destaque={deficit.destaque} introducao={deficit.introducao} />
@@ -43,7 +47,6 @@ export default function Deficit() {
               ) : (
                 <span className="font-medium text-white">{i.fonte.nome}</span>
               )}
-              {i.fonte.data && <span> · {i.fonte.data}</span>}
             </p>
           </li>
         ))}

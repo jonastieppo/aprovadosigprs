@@ -30,6 +30,10 @@ export type Config = {
   /** Data em que o concurso perde a validade (AAAA-MM-DD). Deixe "" para esconder. */
   validadeConcurso: string;
   ultimaAtualizacao: string;
+  api: {
+    /** API pública (GET) que atualiza alguns valores do déficit. Deixe "" para desligar. */
+    indicadoresUrl: string;
+  };
   menu: { id: string; rotulo: string }[];
   hero: {
     /** Use **palavra** para destacar UMA palavra por linha com a caixa dourada. */
@@ -130,6 +134,14 @@ export const config: Config = {
   homologacao: '2026-06-19',
   validadeConcurso: '2028-06-19',
   ultimaAtualizacao: '2026-12-03', // TODO: conferir
+
+  api: {
+    // Definida pela variável de ambiente VITE_API_INDICADORES_URL (ver .env.example).
+    // `import.meta.env` não existe quando o vite.config.ts lê este arquivo, daí o "?.".
+    indicadoresUrl:
+      import.meta.env?.VITE_API_INDICADORES_URL ??
+      'https://folha-peritos-421090458217.us-central1.run.app/indicadores',
+  },
 
   menu: [
     { id: 'numeros', rotulo: 'Os números' },
