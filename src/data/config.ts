@@ -200,7 +200,7 @@ export const config: Config = {
 
   // Deixe "" (vazio) para não exibir a rede.
   redes: {
-    instagram: 'https://instagram.com/aprovadosigprs',
+    instagram: 'https://instagram.com/aprovadosigprs25',
     x: '',
     facebook: '',
     tiktok: '',
@@ -228,20 +228,20 @@ export const config: Config = {
     botaoCopiarTexto: 'Copiar texto',
   },
 
-  hashtag: '#NomeiaPeritosRS', // TODO: conferir [PREENCHER]
+  hashtag: '#PolíciaCientíficaRS', // TODO: conferir [PREENCHER]
 
   acaoDaSemana:
-    'O Rio Grande do Sul precisa de peritos criminais, e os aprovados no concurso do IGP-RS estão prontos para trabalhar. Apoie a nomeação! #NomeiaPeritosRS [PREENCHER]',
+    'A perícia gaúcha merece o reconhecimento que já tem no resto do país. Aprovar a PEC 306/2026 é transformar o IGP em Polícia Científica e fortalecer a segurança pública do RS. Deputados, votem SIM! #PolíciaCientíficaRS',
 
   rodape: {
-    comissao: 'Comissão dos Aprovados — Perito Criminal IGP-RS [PREENCHER]',
+    comissao: 'Comissão dos Aprovados — Perito Criminal IGP-RS',
     rotuloImprensa: 'Contato para imprensa',
     rotuloAtualizacao: 'Última atualização',
     aviso:
       'Este site é uma iniciativa dos aprovados no concurso, sem vínculo oficial com o IGP-RS ou com o Governo do Estado do Rio Grande do Sul.',
   },
 
-  contatoImprensa: 'imprensa@[PREENCHER].com.br',
+  contatoImprensa: 'contato.aprovados.igprs@gmail.com',
 
   interface: {
     abrirMenu: 'Abrir menu',
