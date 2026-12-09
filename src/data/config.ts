@@ -81,9 +81,8 @@ export type Config = {
     filtroTodas: string;
     filtroRotulo: string;
     nenhumResultado: string;
-    rotuloFormacao: string;
     rotuloArea: string;
-    rotuloLotacao: string;
+    rotuloCidade: string;
     rotuloLinkedin: string;
     resultadoSingular: string;
     resultadoPlural: string;
@@ -199,12 +198,11 @@ export const config: Config = {
       'Conheça alguns dos aprovados e os postos de criminalística onde a perícia oficial será reforçada.',
     buscaRotulo: 'Buscar por nome',
     buscaPlaceholder: 'Digite um nome',
-    filtroTodas: 'Todas as regiões',
-    filtroRotulo: 'Filtrar por região',
+    filtroTodas: 'Todos os estados',
+    filtroRotulo: 'Filtrar por estado',
     nenhumResultado: 'Nenhum aprovado encontrado com esses filtros.',
-    rotuloFormacao: 'Formação',
     rotuloArea: 'Área',
-    rotuloLotacao: 'Lotação prevista',
+    rotuloCidade: 'Cidade',
     rotuloLinkedin: 'LinkedIn de',
     resultadoSingular: 'aprovado exibido',
     resultadoPlural: 'aprovados exibidos',

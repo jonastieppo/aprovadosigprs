@@ -79,7 +79,6 @@ src/
 public/
   dossie.pdf            # placeholder — será substituído
   og-image.png          # imagem de compartilhamento 1200x630
-  aprovados/            # fotos opcionais (nome-sobrenome.webp)
 ```
 
 **Regra central:** nenhum texto, número, data ou link fica escrito direto nos componentes. Tudo vem de `src/data/`, para que alguém sem experiência em React consiga editar o conteúdo.
@@ -126,23 +125,21 @@ Barra fixa e discreta com o nome da campanha e âncoras para as seções. Em tel
 - Gere um PDF placeholder simples de uma página em `public/dossie.pdf`.
 
 ### 6. Aprovados — "Quem somos e onde vamos atuar"
-- Grade de cartões com: foto (opcional; sem foto, mostra avatar com iniciais sobre `navy-800`), nome, formação, área/especialidade pericial, **local de atuação previsto** (cidade/posto de criminalística) e uma frase curta.
-- Filtro por região/local (chips clicáveis) e busca por nome.
+- Grade de cartões com: avatar com iniciais sobre `navy-800` (sem fotos), nome, área/especialidade pericial, **cidade e estado** e uma frase curta.
+- Filtro por estado (chips clicáveis) e busca por nome.
 - Tipo em `aprovados.ts`:
   ```ts
   export type Aprovado = {
     nome: string;
-    formacao: string;
     area?: string;
-    lotacao: string;      // cidade ou posto
-    regiao: string;       // usado no filtro
+    cidade: string;
+    estado: string;       // sigla, usada no filtro
     frase?: string;
-    foto?: string;        // caminho em /aprovados/
     linkedin?: string;
   };
   ```
-- Crie 9 aprovados fictícios ("Nome Sobrenome [PREENCHER]") distribuídos em 3 ou 4 regiões.
-- **Privacidade:** nunca exibir telefone, e-mail, CPF ou endereço. Adicione no topo de `aprovados.ts` um comentário lembrando que só entra quem autorizou o uso do nome e da foto.
+- Crie 9 aprovados fictícios ("Nome Sobrenome [PREENCHER]") com cidade e estado.
+- **Privacidade:** nunca exibir telefone, e-mail, CPF ou endereço. Adicione no topo de `aprovados.ts` um comentário lembrando que só entra quem autorizou o uso do nome.
 
 ### 7. Redes
 - Ícones/botões para Instagram, X, Facebook, TikTok, YouTube e WhatsApp (canal/grupo), lidos de `config.redes`. Rede com link vazio não aparece.

@@ -20,7 +20,7 @@ Dicas:
 - **Validade do concurso:** com `validadeConcurso: ''`, a contagem regressiva some.
 - **Palavra em destaque no título principal:** coloque a palavra entre `**`, por exemplo `'Nós estamos **prontos**.'`.
 - **Indicadores sem link de fonte** não aparecem no site publicado. Ao rodar localmente, eles aparecem e geram um aviso no console.
-- **Aprovados:** só inclua quem autorizou o uso do nome e da foto. Nunca coloque telefone, e-mail, CPF ou endereço.
+- **Aprovados:** só inclua quem autorizou o uso do nome. Nunca coloque telefone, e-mail, CPF ou endereço. Cada pessoa tem `cidade` e `estado` (sigla, como `'RS'`); os estados viram os botões de filtro, então escreva a sigla sempre igual.
 
 ### Números que vêm da API
 Três indicadores do déficit têm o **valor** atualizado automaticamente por uma API pública, somente leitura:
@@ -37,12 +37,6 @@ Três indicadores do déficit têm o **valor** atualizado automaticamente por um
 - A API "dorme" quando ninguém acessa. A primeira visita do dia pode levar alguns segundos para mostrar o número novo.
 
 **Para trocar a URL da API:** no Vercel, abra o projeto → **Settings → Environment Variables** e crie (ou edite) `VITE_API_INDICADORES_URL` com o endereço completo, terminando em `/indicadores`. Depois faça um novo deploy (**Deployments → Redeploy**), porque a variável é lida no momento do build. Para **desligar** a API, cadastre a variável com valor vazio. Sem a variável, o site usa o endereço padrão de `src/data/config.ts`. Localmente, copie `.env.example` para `.env.local`.
-
-### Fotos dos aprovados
-1. Salve a foto em `public/aprovados/` no formato WebP, quadrada (cerca de 400x400), com nome como `ana-souza.webp`.
-2. No cadastro da pessoa em `aprovados.ts`, acrescente `foto: '/aprovados/ana-souza.webp'`.
-
-Sem foto, o site mostra as iniciais.
 
 ### Dossiê (PDF)
 1. Substitua `public/dossie.pdf` pelo documento real, mantendo o mesmo nome.

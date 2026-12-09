@@ -7,7 +7,7 @@ import CartaoAprovado from './CartaoAprovado';
 import SectionTitle from './SectionTitle';
 import Secao from './Secao';
 
-const regioes = Array.from(new Set(aprovados.map((a) => a.regiao))).sort((a, b) => a.localeCompare(b, 'pt-BR'));
+const estados = Array.from(new Set(aprovados.map((a) => a.estado))).sort((a, b) => a.localeCompare(b, 'pt-BR'));
 
 function classeChip(ativo: boolean): string {
   return `rounded-full border px-4 py-2 text-sm font-bold transition-colors ${
@@ -19,15 +19,15 @@ function classeChip(ativo: boolean): string {
 
 export default function Aprovados() {
   const t = config.aprovados;
-  const [regiao, setRegiao] = useState<string | null>(null);
+  const [estado, setEstado] = useState<string | null>(null);
   const [busca, setBusca] = useState('');
 
   const filtrados = useMemo(() => {
     const termo = normalizar(busca);
     return aprovados.filter(
-      (a) => (regiao === null || a.regiao === regiao) && (termo === '' || normalizar(a.nome).includes(termo)),
+      (a) => (estado === null || a.estado === estado) && (termo === '' || normalizar(a.nome).includes(termo)),
     );
-  }, [regiao, busca]);
+  }, [estado, busca]);
 
   return (
     <Secao id="aprovados" tituloId="aprovados-titulo">
@@ -35,12 +35,12 @@ export default function Aprovados() {
 
       <div className="mb-8 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
         <div role="group" aria-label={t.filtroRotulo} className="flex flex-wrap gap-2">
-          <button type="button" aria-pressed={regiao === null} className={classeChip(regiao === null)} onClick={() => setRegiao(null)}>
+          <button type="button" aria-pressed={estado === null} className={classeChip(estado === null)} onClick={() => setEstado(null)}>
             {t.filtroTodas}
           </button>
-          {regioes.map((r) => (
-            <button key={r} type="button" aria-pressed={regiao === r} className={classeChip(regiao === r)} onClick={() => setRegiao(r)}>
-              {r}
+          {estados.map((e) => (
+            <button key={e} type="button" aria-pressed={estado === e} className={classeChip(estado === e)} onClick={() => setEstado(e)}>
+              {e}
             </button>
           ))}
         </div>
