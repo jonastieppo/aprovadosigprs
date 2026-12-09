@@ -1,24 +1,15 @@
 import { Linkedin, MapPin } from 'lucide-react';
 import { config } from '../data/config';
 import type { Aprovado } from '../data/aprovados';
-import { iniciais } from '../lib/texto';
 import LinkExterno from './LinkExterno';
 
 export default function CartaoAprovado({ aprovado: a }: { aprovado: Aprovado }) {
   const t = config.aprovados;
   return (
     <article className="flex h-full flex-col rounded-lg border border-navy-600/60 bg-navy-800/60 p-5">
-      <div className="flex items-center gap-4">
-        <span
-          aria-hidden="true"
-          className="flex h-[72px] w-[72px] shrink-0 items-center justify-center rounded-full border-2 border-navy-600 bg-navy-800 text-xl font-black text-gold-500"
-        >
-          {iniciais(a.nome)}
-        </span>
-        <div className="min-w-0">
-          <h3 className="break-words text-base font-extrabold uppercase leading-tight tracking-tight text-white">{a.nome}</h3>
-          {a.area && <p className="mt-1 text-sm font-medium text-gold-400">{a.area}</p>}
-        </div>
+      <div className="min-w-0">
+        <h3 className="break-words text-base font-extrabold uppercase leading-tight tracking-tight text-white">{a.nome}</h3>
+        {a.area && <p className="mt-1 text-sm font-medium text-gold-400">{a.area}</p>}
       </div>
 
       <dl className="mt-4 space-y-2 text-sm">

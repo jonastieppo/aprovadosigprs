@@ -125,7 +125,7 @@ Barra fixa e discreta com o nome da campanha e âncoras para as seções. Em tel
 - Gere um PDF placeholder simples de uma página em `public/dossie.pdf`.
 
 ### 6. Aprovados — "Quem somos e onde vamos atuar"
-- Grade de cartões com: avatar com iniciais sobre `navy-800` (sem fotos), nome, área/especialidade pericial, **cidade e estado** e uma frase curta.
+- Grade de cartões com: nome (sem foto nem avatar), área/especialidade pericial, **cidade e estado** e uma frase curta.
 - Filtro por estado (chips clicáveis) e busca por nome.
 - Tipo em `aprovados.ts`:
   ```ts
