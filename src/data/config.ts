@@ -192,10 +192,10 @@ export const config: Config = {
   },
 
   aprovados: {
-    titulo: 'Quem somos e onde vamos',
-    destaque: 'atuar',
+    titulo: 'Por trás de cada',
+    destaque: 'aprovação',
     introducao:
-      'Conheça alguns dos aprovados e os postos de criminalística onde a perícia oficial será reforçada.',
+      'Histórias de quem se preparou por anos e agora aguarda a nomeação.',
     buscaRotulo: 'Buscar por nome',
     buscaPlaceholder: 'Digite um nome',
     filtroTodas: 'Todos os estados',
