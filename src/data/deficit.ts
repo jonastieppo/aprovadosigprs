@@ -55,7 +55,7 @@ export const indicadores: Indicador[] = [
     id: 'aprovados-aguardando', // valor atualizado pela API (ver src/lib/indicadores.ts)
     valor: '306', // TODO: conferir (valor de reserva, usado se a API falhar)
     rotulo: 'Aprovados aguardando nomeação',
-    contexto: 'Profissionais formados e prontos para assumir. [PREENCHER]',
+    contexto: 'Profissionais formados e prontos para assumir.',
     fonte: { nome: 'FUNDATEC', url: 'https://concursos-publicacoes.s3.amazonaws.com/986/publico/986-EditalnA42-2026-EditalHomologaAAoFinal_COMBINADO_6a357e0a7be80.pdf?idpub=508578%27',  },
   },
 ];
